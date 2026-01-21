@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+import "nanopb.proto";
+import "service.proto";
+
+option (nanopb_fileopt).anonymous_oneof = true;
+
+message Msg{{ service_name_trim }}Service {
+    message Invoke {
+        oneof {{ service_name_lower }}_invoke {
+{% if include_basic_commands %}
+            MsgService.Empty start = 1;
+            MsgService.Empty stop = 2;
+{% endif %}
+        }
+    }
+
+    message Report {
+        oneof {{ service_name_lower }}_report {
+            MsgService.Status status = 1;
+        }
+    }
+}

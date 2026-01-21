@@ -1,0 +1,35 @@
+#ifndef _{{ service_name_upper }}_SERVICE_H_
+#define _{{ service_name_upper }}_SERVICE_H_
+
+#include "{{ service_name_lower }}/{{ service_name_lower }}_service.pb.h"
+#include <zephyr/zbus/zbus.h>
+
+ZBUS_CHAN_DECLARE(chan_{{ service_name_lower }}_service_invoke, chan_{{ service_name_lower }}_service_report);
+
+{% if include_basic_commands %}
+/* clang-format off */
+#define ALLOCA_MSG_{{ service_name_upper }}_SERVICE_INVOKE_START()                 \
+    &(struct msg_{{ service_name_lower }}_service_invoke) {                        \
+        .which_{{ service_name_lower }}_invoke = MSG_{{ service_name_upper }}_SERVICE_INVOKE_START_TAG   \
+    }
+#define ALLOCA_MSG_{{ service_name_upper }}_SERVICE_INVOKE_STOP()                 \
+    &(struct msg_{{ service_name_lower }}_service_invoke) {                        \
+        .which_{{ service_name_lower }}_invoke = MSG_{{ service_name_upper }}_SERVICE_INVOKE_STOP_TAG   \
+    }
+
+/* clang-format on */
+
+static inline int {{ service_name_lower }}_service_start(k_timeout_t timeout)
+{
+	return zbus_chan_pub(&chan_{{ service_name_lower }}_service_invoke, ALLOCA_MSG_{{ service_name_upper }}_SERVICE_INVOKE_START(),
+			     timeout);
+}
+
+static inline int {{ service_name_lower }}_service_stop(k_timeout_t timeout)
+{
+	return zbus_chan_pub(&chan_{{ service_name_lower }}_service_invoke, ALLOCA_MSG_{{ service_name_upper }}_SERVICE_INVOKE_STOP(),
+			     timeout);
+}
+{% endif %}
+
+#endif /* #ifndef _{{ service_name_upper }}_SERVICE_H_ */

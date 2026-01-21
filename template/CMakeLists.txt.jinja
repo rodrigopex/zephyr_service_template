@@ -1,0 +1,28 @@
+if(CONFIG_{{ service_name_upper }}_SERVICE)
+    # Add the proto files to the global PROTO_FILES_LIST property
+    set_property(
+        GLOBAL
+        APPEND
+        PROPERTY
+        PROTO_FILES_LIST
+        "${ZEPHYR_{{ service_name_upper }}_SERVICE_MODULE_DIR}/{{ service_name_lower }}_service.proto"
+    )
+    message(WARNING "{{ service_name }} Service Proto File Added: ${ZEPHYR_{{ service_name_upper }}_SERVICE_MODULE_DIR}/{{ service_name_lower }}_service.proto")
+
+    zephyr_interface_library_named({{ service_name_lower }}_service)
+
+    target_include_directories(
+        {{ service_name_lower }}_service
+        INTERFACE
+        ${ZEPHYR_{{ service_name_upper }}_SERVICE_MODULE_DIR}
+        "${CMAKE_CURRENT_BINARY_DIR}/modules/services/{{ service_name_lower }}"
+    )
+
+    zephyr_library()
+
+    zephyr_library_sources({{ service_name_lower }}_service.c)
+
+    zephyr_library_link_libraries({{ service_name_lower }}_service)
+
+    zephyr_include_directories(.)
+endif()
